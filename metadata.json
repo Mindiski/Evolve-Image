@@ -1,0 +1,5 @@
+{
+  "name": "AI Image Style Mixer",
+  "description": "Upload an image and provide a prompt to generate a new image that retains the original style but incorporates your modifications. Perfect for altering poses, lighting, or details while preserving the aesthetic.",
+  "requestFramePermissions": []
+}
