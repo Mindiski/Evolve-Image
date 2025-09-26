@@ -5,11 +5,11 @@ interface GeneratedImageDisplayProps {
   imageUrl: string | null;
   isLoading: boolean;
   error: string | null;
-  onUseAsInput: () => void;
-  onEnlargeImage: (base64: string) => void;
+  onUseAsInput: (base64: string) => void;
+  onEnlarge: () => void;
 }
 
-const GeneratedImageDisplay: React.FC<GeneratedImageDisplayProps> = ({ imageUrl, isLoading, error, onUseAsInput, onEnlargeImage }) => {
+const GeneratedImageDisplay: React.FC<GeneratedImageDisplayProps> = ({ imageUrl, isLoading, error, onUseAsInput, onEnlarge }) => {
   return (
     <div className="flex flex-col gap-4">
       <div className="w-full aspect-square bg-gray-900/50 rounded-lg flex items-center justify-center relative overflow-hidden group">
@@ -41,7 +41,7 @@ const GeneratedImageDisplay: React.FC<GeneratedImageDisplayProps> = ({ imageUrl,
           <>
             <img src={`data:image/jpeg;base64,${imageUrl}`} alt="Generated" className="w-full h-full object-contain" />
             <button
-              onClick={() => onEnlargeImage(imageUrl)}
+              onClick={onEnlarge}
               className="absolute top-2 left-2 p-2 bg-black/50 rounded-full text-white hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white transition-all opacity-0 group-hover:opacity-100 z-10"
               aria-label="Enlarge image"
             >
@@ -67,7 +67,7 @@ const GeneratedImageDisplay: React.FC<GeneratedImageDisplayProps> = ({ imageUrl,
             Download Image
           </a>
           <button
-            onClick={onUseAsInput}
+            onClick={() => onUseAsInput(imageUrl)}
             className="w-full inline-flex items-center justify-center py-3 px-6 bg-gray-600 text-white font-bold rounded-lg shadow-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-cyan-500 transition-all duration-300 ease-in-out"
             aria-label="Use this image as the new input"
           >

@@ -1,8 +1,5 @@
 // components/SavePromptModal.tsx
-// This file was previously empty/corrupted.
-// It has been populated with the SavePromptModal component.
-
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { CustomPrompt } from '../types';
 
 interface SavePromptModalProps {
@@ -12,16 +9,11 @@ interface SavePromptModalProps {
 }
 
 const SavePromptModal: React.FC<SavePromptModalProps> = ({ promptToSave, onSave, onClose }) => {
-  const [label, setLabel] = useState('');
-
-  useEffect(() => {
-    // Reset label when modal opens with a new prompt
-    setLabel('');
-  }, [promptToSave]);
+  const [name, setName] = useState('');
 
   const handleSave = () => {
-    if (label.trim()) {
-      onSave({ label, prompt: promptToSave });
+    if (name.trim()) {
+      onSave({ name, prompt: promptToSave });
       onClose();
     }
   };
@@ -59,14 +51,15 @@ const SavePromptModal: React.FC<SavePromptModalProps> = ({ promptToSave, onSave,
         </div>
 
         <div className="mb-6">
-          <label htmlFor="prompt-label" className="block text-sm font-medium text-gray-300 mb-1">Label for this prompt</label>
+          <label htmlFor="prompt-name" className="block text-sm font-medium text-gray-300 mb-1">Name for this prompt</label>
           <input
             type="text"
-            id="prompt-label"
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
+            id="prompt-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             className="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500"
             placeholder="e.g., 'Playful wink'"
+            autoFocus
           />
         </div>
 
@@ -79,7 +72,7 @@ const SavePromptModal: React.FC<SavePromptModalProps> = ({ promptToSave, onSave,
           </button>
           <button
             onClick={handleSave}
-            disabled={!label.trim()}
+            disabled={!name.trim()}
             className="py-2 px-4 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-800 disabled:cursor-not-allowed rounded-lg font-semibold transition-colors"
           >
             Save Prompt

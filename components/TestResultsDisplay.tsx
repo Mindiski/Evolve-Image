@@ -6,10 +6,10 @@ interface TestResultsDisplayProps {
   images: { level: number; base64: string }[];
   onSelectImage: (base64: string) => void;
   onUseAsInput: (base64: string) => void;
-  onEnlargeImage: (base64: string) => void;
+  onEnlarge: (index: number) => void;
 }
 
-const TestResultsDisplay: React.FC<TestResultsDisplayProps> = ({ isLoading, images, onSelectImage, onUseAsInput, onEnlargeImage }) => {
+const TestResultsDisplay: React.FC<TestResultsDisplayProps> = ({ isLoading, images, onSelectImage, onUseAsInput, onEnlarge }) => {
   if (isLoading) {
     return (
       <div className="w-full aspect-square bg-gray-900/50 rounded-lg flex items-center justify-center relative overflow-hidden">
@@ -39,16 +39,16 @@ const TestResultsDisplay: React.FC<TestResultsDisplayProps> = ({ isLoading, imag
     <div className="flex flex-col gap-4">
         <h3 className="text-lg font-bold text-gray-300">Test Results</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-[60vh] overflow-y-auto pr-2">
-            {images.map(({ level, base64 }) => (
-                <div key={level} className="relative group bg-gray-900 rounded-lg overflow-hidden shadow-lg aspect-square">
+            {images.map(({ level, base64 }, index) => (
+                <div key={`${level}-${index}`} className="relative group bg-gray-900 rounded-lg overflow-hidden shadow-lg aspect-square">
                     <img src={`data:image/jpeg;base64,${base64}`} alt={`Test at level ${level}`} className="w-full h-full object-cover"/>
                     
                     <button
-                      onClick={() => onEnlargeImage(base64)}
+                      onClick={() => onEnlarge(index)}
                       className="absolute top-2 left-2 p-1.5 bg-black/50 rounded-full text-white hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white transition-all opacity-0 group-hover:opacity-100 z-10"
                       aria-label="Enlarge image"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <svg xmlns="http://www.w.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 10h4m-2-2v4" />
                       </svg>
                     </button>
